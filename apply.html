@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Game Plan Call | Workhorse Training &amp; Nutrition</title>
+<meta name="description" content="Answer a few quick questions to book a free Game Plan Call with Anthony Henry.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Apply page only. Everything else comes from styles.css. */
+  .apply { min-height: calc(100vh - 220px); display: flex; align-items: center; padding: 64px 0 80px; }
+  .apply .shell { width: 100%; }
+  .card {
+    max-width: 640px; margin: 0 auto;
+    background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--orange);
+    border-radius: 6px; padding: clamp(28px, 5vw, 48px);
+  }
+  .card.wide { max-width: 900px; }
+  .card h1 { font-size: clamp(42px, 7vw, 64px); }
+  .card h2 { font-size: clamp(32px, 5vw, 46px); margin-bottom: 24px; }
+  .card .lede { margin-top: 18px; }
+  .card .center { text-align: center; }
+  .card .center p { margin-left: auto; margin-right: auto; }
+  .step-count { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange-lit); margin-bottom: 14px; }
+  .progress { height: 4px; background: var(--raise); border-radius: 2px; margin-bottom: 28px; overflow: hidden; }
+  .progress > span { display: block; height: 100%; background: var(--orange); transition: width 200ms ease; }
+  .hint { color: var(--muted); font-size: 15px; margin: -12px 0 22px; }
+
+  .opts { display: grid; gap: 12px; }
+  .opt {
+    display: flex; align-items: center; gap: 16px; width: 100%; text-align: left;
+    background: var(--ink); color: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+    padding: 18px 20px; font: 500 17px/1.35 "Montserrat", system-ui, sans-serif; cursor: pointer;
+    transition: border-color 120ms linear;
+  }
+  .opt:hover, .opt.picked { border-color: var(--orange); }
+  .opt .key {
+    flex: none; width: 30px; height: 30px; display: grid; place-items: center;
+    border: 1px solid var(--rule); border-radius: 5px; font-size: 13px; font-weight: 700; color: var(--muted);
+  }
+  .opt.picked .key { background: var(--orange); border-color: var(--orange); color: #000; }
+
+  .back { display: inline-block; margin-top: 22px; background: none; border: 0; color: var(--muted); font: 500 15px "Montserrat", sans-serif; cursor: pointer; padding: 0; }
+  .back:hover { color: var(--paper); }
+
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: 14px; font-weight: 600; color: var(--paper); margin-bottom: 6px; }
+  .field label .opt-tag { color: var(--muted); font-weight: 400; }
+  .field input {
+    width: 100%; background: var(--ink); color: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+    padding: 14px 16px; font: 400 16px "Montserrat", system-ui, sans-serif;
+  }
+  .field input:focus { outline: none; border-color: var(--orange); }
+  .submit { border: 0; cursor: pointer; width: 100%; margin-top: 8px; }
+  .submit[disabled] { opacity: 0.6; cursor: wait; }
+  .err { color: var(--orange-lit); font-size: 15px; margin-top: 12px; min-height: 1em; }
+
+  .calendly-inline-widget { min-width: 300px; height: 700px; margin-top: 8px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="shell">
+    <a class="wordmark" href="index.html">WORKHORSE TRAINING &amp; NUTRITION</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="apply">
+  <div class="shell">
+
+    <!-- START -->
+    <section class="card center" id="screen-start">
+      <div class="center">
+        <h1>Answer a few quick questions to book your free Game Plan Call</h1>
+        <p class="lede">Takes about 60 seconds. It tells me where you're at so we don't waste the call on the basics.</p>
+        <button class="btn-solid submit" style="width:auto;margin-top:28px;" id="start-btn">Start &rarr;</button>
+      </div>
+    </section>
+
+    <!-- QUESTIONS (built by the script below) -->
+    <section class="card" id="screen-question" hidden>
+      <div class="step-count" id="step-count"></div>
+      <div class="progress"><span id="progress-bar"></span></div>
+      <h2 id="q-title"></h2>
+      <p class="hint" id="q-hint" hidden></p>
+      <div class="opts" id="q-opts"></div>
+      <button class="back" id="q-back">&larr; Back</button>
+    </section>
+
+    <!-- CONTACT DETAILS -->
+    <section class="card" id="screen-details" hidden>
+      <div class="step-count" id="details-count"></div>
+      <div class="progress"><span style="width:100%"></span></div>
+      <h2>Last step. Where do I reach you?</h2>
+      <form id="details-form" novalidate>
+        <div class="field">
+          <label for="f-name">Full name</label>
+          <input id="f-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone <span class="opt-tag">(optional)</span></label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="f-ig">Instagram handle <span class="opt-tag">(optional)</span></label>
+          <input id="f-ig" name="instagram" placeholder="@yourhandle">
+        </div>
+        <!-- Honeypot: bots fill it, people never see it -->
+        <input class="hidden-field" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn-solid submit" id="details-submit" type="submit">Submit &rarr;</button>
+        <p class="err" id="details-err" role="alert"></p>
+      </form>
+      <button class="back" id="details-back">&larr; Back</button>
+    </section>
+
+    <!-- QUALIFIED: CALENDLY -->
+    <section class="card wide" id="screen-qualified" hidden>
+      <div class="center">
+        <h2>You're a fit. Pick a time</h2>
+        <p>Grab a slot that works below. Come ready to talk about your schedule, your goal and what's gotten in the way so far.</p>
+      </div>
+      <div class="calendly-inline-widget" id="calendly"></div>
+    </section>
+
+    <!-- NOT QUALIFIED -->
+    <section class="card center" id="screen-not" hidden>
+      <div class="center">
+        <h2>Thanks for applying</h2>
+        <p class="lede">One-on-one coaching isn't the right fit for you right now. That's no knock on you. It just means a call wouldn't be the best use of your time yet.</p>
+        <p>If you want a plan to start on today, <a href="/uprising">Workhorse: Uprising</a> is my self-run program built for wrestlers, at a fraction of the price. Or follow me on Instagram for free training and nutrition content until you're ready.</p>
+        <div class="marquee-foot" style="justify-content:center;margin-top:28px;">
+          <a class="btn-solid" href="/uprising">See Uprising &rarr;</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/anthonyphenry" target="_blank" rel="noopener">Follow @anthonyphenry</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div>Workhorse Training &amp; Nutrition</div>
+    <div>
+      <a href="index.html">Home</a> &nbsp;
+      <a href="blog.html">Blog</a> &nbsp;
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================
+   EDIT HERE
+   - Questions and answers: change the text freely.
+   - "dq: true" on an answer = picking it means NOT qualified.
+   - CALENDLY_URL: your booking link.
+   ========================================================== */
+var CALENDLY_URL = 'https://calendly.com/anthony-workhorse-training/30min';
+
+var QUESTIONS = [
+  {
+    id: 'who',
+    title: 'Which best describes you?',
+    options: [
+      { label: 'Active pro wrestler (working shows)' },
+      { label: 'Training to become a pro wrestler' },
+      { label: 'Wrestling fan who wants to look and train like one' },
+      { label: 'None of the above' }
+    ]
+  },
+  {
+    id: 'goal',
+    title: "What's your main goal right now?",
+    options: [
+      { label: 'Lose body fat and get lean' },
+      { label: 'Build muscle and size' },
+      { label: 'Both: lose fat and build muscle' },
+      { label: 'Better conditioning in the ring' }
+    ]
+  },
+  {
+    id: 'blocker',
+    title: "What's held you back the most?",
+    options: [
+      { label: 'Staying consistent with travel and shows' },
+      { label: "Not knowing what or how much to eat" },
+      { label: 'No real training plan' },
+      { label: "I've started before but never stuck with it" }
+    ]
+  },
+  {
+    id: 'start',
+    title: 'When do you want to start?',
+    options: [
+      { label: 'Right now' },
+      { label: 'Within the next 30 days' },
+      { label: "I'm just looking for now", dq: true }
+    ]
+  },
+  {
+    id: 'invest',
+    title: 'Are you in a position to invest in one-on-one coaching right now?',
+    hint: 'Coaching is a monthly investment. We go over the options on the call.',
+    options: [
+      { label: 'Yes' },
+      { label: 'No', dq: true }
+    ]
+  }
+];
+/* ========================================================== */
+
+(function () {
+  var answers = {};       // id -> label
+  var dq = {};            // id -> true if that answer disqualifies
+  var step = 0;
+  var total = QUESTIONS.length + 1; // + contact details
+
+  var $ = function (id) { return document.getElementById(id); };
+  var screens = ['start', 'question', 'details', 'qualified', 'not'];
+  function show(name) {
+    screens.forEach(function (s) { $('screen-' + s).hidden = (s !== name); });
+    window.scrollTo(0, 0);
+  }
+
+  function renderQuestion() {
+    var q = QUESTIONS[step];
+    $('step-count').textContent = 'Question ' + (step + 1) + ' of ' + total;
+    $('progress-bar').style.width = ((step + 1) / total * 100) + '%';
+    $('q-title').textContent = q.title;
+    $('q-hint').hidden = !q.hint;
+    $('q-hint').textContent = q.hint || '';
+    var box = $('q-opts');
+    box.innerHTML = '';
+    q.options.forEach(function (o, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt' + (answers[q.id] === o.label ? ' picked' : '');
+      b.innerHTML = '<span class="key">' + String.fromCharCode(65 + i) + '</span><span></span>';
+      b.lastChild.textContent = o.label;
+      b.addEventListener('click', function () {
+        answers[q.id] = o.label;
+        dq[q.id] = !!o.dq;
+        b.classList.add('picked');
+        setTimeout(next, 180);
+      });
+      box.appendChild(b);
+    });
+    show('question');
+  }
+
+  function next() {
+    if (step < QUESTIONS.length - 1) { step++; renderQuestion(); }
+    else {
+      $('details-count').textContent = 'Question ' + total + ' of ' + total;
+      show('details');
+    }
+  }
+
+  $('start-btn').addEventListener('click', function () { step = 0; renderQuestion(); });
+  $('q-back').addEventListener('click', function () {
+    if (step === 0) show('start'); else { step--; renderQuestion(); }
+  });
+  $('details-back').addEventListener('click', function () { step = QUESTIONS.length - 1; renderQuestion(); });
+
+  // Keyboard: A/B/C/D picks an answer
+  document.addEventListener('keydown', function (e) {
+    if ($('screen-question').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+    var i = e.key.toUpperCase().charCodeAt(0) - 65;
+    var btns = $('q-opts').querySelectorAll('.opt');
+    if (e.key.length === 1 && i >= 0 && i < btns.length) btns[i].click();
+  });
+
+  $('details-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var name = f.name.value.trim(), email = f.email.value.trim();
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      $('details-err').textContent = 'Please add your name and a valid email.';
+      return;
+    }
+    $('details-err').textContent = '';
+    var qualified = !Object.keys(dq).some(function (k) { return dq[k]; });
+
+    var payload = {
+      name: name, email: email,
+      phone: f.phone.value.trim(), instagram: f.instagram.value.trim(),
+      _gotcha: f._gotcha.value,
+      qualified: qualified,
+      answers: QUESTIONS.map(function (q) { return { question: q.title, answer: answers[q.id] || '' }; })
+    };
+
+    var btn = $('details-submit');
+    btn.disabled = true; btn.textContent = 'One sec...';
+
+    // Send the application to Anthony's inbox. Never block the visitor on it.
+    var done = false;
+    function finish() {
+      if (done) return; done = true;
+      btn.disabled = false; btn.innerHTML = 'Submit &rarr;';
+      if (qualified) openCalendly(payload); else show('not');
+    }
+    try {
+      fetch('/api/apply', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload), keepalive: true
+      }).then(finish, finish);
+    } catch (err) { finish(); }
+    setTimeout(finish, 4000);
+  });
+
+  function openCalendly(p) {
+    show('qualified');
+    var summary = p.answers.map(function (a) { return a.question + ' ' + a.answer; }).join('\n');
+    if (p.instagram) summary += '\nInstagram: ' + p.instagram;
+    var url = CALENDLY_URL + '?hide_gdpr_banner=1&background_color=161616&text_color=ffffff&primary_color=ff5500';
+    function init() {
+      window.Calendly.initInlineWidget({
+        url: url,
+        parentElement: $('calendly'),
+        prefill: { name: p.name, email: p.email, customAnswers: { a1: summary } }
+      });
+    }
+    if (window.Calendly) return init();
+    var s = document.createElement('script');
+    s.src = 'https://assets.calendly.com/assets/external/widget.js';
+    s.async = true;
+    s.onload = init;
+    s.onerror = function () { window.location.href = CALENDLY_URL; };
+    document.body.appendChild(s);
+  }
+})();
+</script>
+
+</body>
+</html>
