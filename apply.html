@@ -140,13 +140,12 @@
     <!-- NOT QUALIFIED -->
     <section class="card center" id="screen-not" hidden>
       <div class="center">
-        <h2>Thanks for applying</h2>
-        <p class="lede">One-on-one coaching isn't the right fit for you right now. That's no knock on you. It just means a call wouldn't be the best use of your time yet.</p>
-        <p>If you want a plan to start on today, <a href="/uprising">Workhorse: Uprising</a> is my self-run program built for wrestlers, at a fraction of the price. Or follow me on Instagram for free training and nutrition content until you're ready.</p>
-        <div class="marquee-foot" style="justify-content:center;margin-top:28px;">
-          <a class="btn-solid" href="/uprising">See Uprising &rarr;</a>
-          <a class="btn btn-ghost" href="https://www.instagram.com/anthonyphenry" target="_blank" rel="noopener">Follow @anthonyphenry</a>
-        </div>
+        <h2>One-on-one isn't the right fit yet</h2>
+        <p class="lede">No knock on you. A call just wouldn't be the best use of your time right now.</p>
+        <p>But you don't have to wait to get started. <strong style="color:var(--paper)">Workhorse: Uprising</strong> gives you training splits built for pro wrestlers, a new split every six weeks, nutrition templates, hotel-gym swaps for the road and a members' community.</p>
+        <p style="font-family:'Bebas Neue',Impact,sans-serif;font-size:44px;line-height:1;color:var(--paper);margin-top:24px;">$50 <span style="font-size:22px;color:var(--muted);">/ month</span></p>
+        <p class="dim" style="font-size:15px;">Cancel any time.</p>
+        <p style="margin-top:24px;"><a class="btn-solid" href="/uprising/join">Join Uprising &rarr;</a></p>
       </div>
     </section>
 
@@ -257,7 +256,8 @@ var QUESTIONS = [
         answers[q.id] = o.label;
         dq[q.id] = !!o.dq;
         b.classList.add('picked');
-        setTimeout(next, 180);
+        // A disqualifying answer ends the quiz right here.
+        setTimeout(o.dq ? function () { show('not'); } : next, 180);
       });
       box.appendChild(b);
     });
