@@ -4,27 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Join Workhorse:Uprising | $50/month | Training for Rising Pro Wrestlers</title>
-<meta name="description" content="Workhorse:Uprising: training splits built for pro wrestlers, a new split every six weeks, nutrition templates, Road Warrior hotel-gym swaps and a members' community. $50 a month, cancel any time.">
+<meta name="description" content="Workhorse:Uprising from Anthony Henry (AEW): training built for pro wrestlers, a new six-week block, nutrition templates, Road Warrior hotel-gym swaps and a members' community. $50 a month, cancel any time.">
 <meta property="og:title" content="Workhorse:Uprising: your physique is the first promo you cut.">
-<meta property="og:description" content="Training and nutrition for rising pro wrestlers from Anthony Henry (AEW). $50 a month.">
+<meta property="og:description" content="Look the part when you walk through the curtain. Back it up when the bell rings. Training for rising pro wrestlers from Anthony Henry (AEW). $50 a month.">
 <meta property="og:image" content="https://workhorse-training.com/images/hero-anthony.jpg">
 <meta property="og:url" content="https://workhorse-training.com/uprising/join">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-<script>
-  // Buying opens Fri 27 Nov 9am ET (priority list), stays open after that.
-  // Before then the buy buttons point to the priority list. Preview with ?open=1
-  (function () {
-    var OPEN = Date.parse('2026-11-27T14:00:00Z');
-    var open = Date.now() >= OPEN || /open=1/.test(location.search);
-    document.documentElement.setAttribute('data-now', open ? 'open' : 'pre');
-  })();
-</script>
 <style>
-  html[data-now="open"] [data-phase]:not([data-phase~="open"]) { display: none; }
-  html[data-now="pre"] [data-phase]:not([data-phase~="pre"]) { display: none; }
+  /* Page-only pieces: is / isn't, and before / after */
+  .up-price-line { margin-top: 18px; font-size: 15px; color: var(--muted); }
+  .split2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 32px; }
+  .split2 > div { background: var(--raise); padding: 28px; border-top: 3px solid var(--rule); }
+  .split2 > div.yes { border-top-color: var(--orange); }
+  .split2 h3 { margin-bottom: 14px; }
+  .split2 ul { list-style: none; margin: 0; padding: 0; }
+  .split2 li { padding: 10px 0 10px 28px; border-bottom: 1px solid var(--rule); position: relative; font-size: 16px; line-height: 1.5; }
+  .split2 li:last-child { border-bottom: 0; }
+  .split2 .yes li::before { content: "\2713"; position: absolute; left: 0; color: var(--orange); font-weight: 800; }
+  .split2 .no li::before { content: "\2715"; position: absolute; left: 0; color: var(--muted); font-weight: 800; }
+  .split2 .no li { color: var(--muted); }
+  .shift { margin-top: 32px; border-top: 1px solid var(--rule); }
+  .shift-row { display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+  .shift-row .from { color: var(--muted); font-size: 16px; }
+  .shift-row .arrow { color: var(--orange); font-size: 22px; font-weight: 800; text-align: center; }
+  .shift-row .to { color: var(--paper); font-size: 17px; font-weight: 700; }
+  @media (max-width: 640px) {
+    .shift-row { grid-template-columns: 1fr; gap: 4px; }
+    .shift-row .arrow { display: none; }
+    .shift-row .from::after { content: " \2192"; color: var(--orange); }
+  }
+  #walkthrough .tiles { margin-top: 36px; }
+  .identity { margin-top: 36px; font-size: 20px; line-height: 1.6; color: var(--paper); max-width: 760px; border-left: 4px solid var(--orange); padding-left: 20px; }
 </style>
 </head>
 <body>
@@ -43,48 +56,98 @@
 
 <main>
 
+  <!-- 1. HERO -->
   <section class="hero up-hero">
     <div class="shell hero-split">
       <div class="words">
         <p class="eyebrow">Workhorse:Uprising</p>
         <h1>Your physique is the first promo you cut.</h1>
-        <p class="lede">Training for rising pro wrestlers who want to look the part when they make their entrance and perform once the bell rings. $50 a month.</p>
+        <p class="lede">Look the part when you walk through the curtain. Back it up when the bell rings. Training built for rising pro wrestlers, a new block every six weeks, all in one app.</p>
         <p style="margin-top:28px;">
-          <a class="btn-solid" data-phase="open" href="https://workhorse-strong.vercel.app/start">Join Workhorse:Uprising</a>
-          <a class="btn-solid" data-phase="pre" href="/uprising#join">Opens Fri 27 Nov &middot; get first access</a>
+          <a class="btn-solid" href="https://workhorse-strong.vercel.app/start">Join Workhorse:Uprising</a>
         </p>
+        <p class="up-price-line">$50 a month. No contract. Cancel any time from the app.</p>
       </div>
       <figure class="photo">
         <img src="/images/hero-anthony.jpg" alt="Anthony Henry walking to the ring" width="1400" height="934" style="object-position: 48% center;">
       </figure>
     </div>
+
+    <!-- 2. PROBLEM -->
+    <div class="shell">
+      <div class="pitch">
+        <h2>They've judged you before the lock-up</h2>
+        <ul class="pains">
+          <li><strong>The shirt stays on.</strong> You crop yourself out of the ring photos and skip the promo shoot, because you don't like what you'd see.</li>
+          <li><strong>You're gassed by the second spot.</strong> The match is in your head. Your lungs quit before you get to the finish, and the crowd can see it.</li>
+          <li><strong>You're guessing in the gym.</strong> A YouTube workout here, a bodybuilding split there, a new plan every few weeks. Nothing builds on anything.</li>
+          <li><strong>Coaching isn't in the budget.</strong> You work a job all week and wrestle for gas money on the weekend. A few hundred a month for a coach isn't happening right now.</li>
+        </ul>
+        <h2 class="pitch-turn">So I built Uprising</h2>
+        <p>The same training system my one-on-one wrestlers use, packaged so you can run it on your own for $50 a month. You get the plan, the app and a locker room of wrestlers doing the same work. You bring the effort.</p>
+      </div>
+    </div>
   </section>
 
-  <!-- MAIN TRAINING: always first -->
+  <!-- 3. WHAT IT IS / ISN'T -->
+  <section id="what">
+    <div class="shell">
+      <p class="eyebrow">Straight up</p>
+      <h2>What Uprising is, and what it isn't</h2>
+      <p class="lede">You get my programming, not my one-on-one time. That's how it stays at $50.</p>
+      <div class="split2">
+        <div class="yes">
+          <h3>What you get</h3>
+          <ul>
+            <li>A training program built for pro wrestlers, that you run on your own</li>
+            <li>A new six-week block, so you're always progressing</li>
+            <li>Your track, 3 or 4 days a week, on the days you choose</li>
+            <li>A nutrition template and starter meal plan, scaled from your numbers</li>
+            <li>A daily check-in, training and food logs, and steps sync</li>
+            <li>A members' community and group chat with other wrestlers</li>
+            <li>Month to month. Cancel any time.</li>
+          </ul>
+        </div>
+        <div class="no">
+          <h3>What it isn't</h3>
+          <ul>
+            <li>One-on-one coaching</li>
+            <li>A program written just for you</li>
+            <li>Custom macros or nutrition coaching from me</li>
+            <li>Weekly check-ins, form reviews or calls with me</li>
+            <li>A generic "get shredded in 30 days" plan</li>
+            <li>A contract</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. THE TRAINING -->
   <section id="training">
     <div class="shell">
-      <p class="eyebrow">The main programme</p>
-      <h2>Training splits built for pro wrestlers. A new one every six weeks.</h2>
-      <p class="lede">Your look gets judged before your first move. Then you need the strength, speed, agility and gas tank to deliver the match. The training is built for both.</p>
-      <p>Every training day covers plyos, power, strength, hypertrophy and conditioning. Off days have Bulletproof work to keep you durable, plus optional zone 2. Train 3 or 4 days a week in a regular gym, your choice: 4 days runs as an upper/lower split, 3 days as full-body sessions that still hit all four big lifts every week. You pick which weekdays, and you can move a session when your week changes. Every set gets logged in the Workhorse Strong app.</p>
+      <p class="eyebrow">The main program</p>
+      <h2>Train for the camera and the match at the same time</h2>
+      <p class="lede">Most programs make you choose between looking good and performing. Every Uprising training day covers plyos, power, strength, hypertrophy and conditioning, so you build both.</p>
+      <p>Each six-week block runs in two waves: three weeks building with variations of the big lifts, then three weeks pushing the main lifts. Off days have Bulletproof work to keep your joints ready for bumps, plus optional zone 2. Sessions run about 45-60 minutes on 4 days, or 60-75 minutes on 3 full-body days.</p>
 
       <div class="up-grid">
         <div class="up-card">
           <p class="tag">Track 1</p>
           <h3>Main Event Build</h3>
-          <p>Stronger, more explosive and in better shape for the ring. Built around the squat, bench, deadlift and overhead press, with jumps, throws and conditioning every week.</p>
+          <p>Bigger, stronger, more explosive and in better shape for the ring. Built around the squat, bench, deadlift and overhead press, with jumps, throws and conditioning every week.</p>
         </div>
         <div class="up-card">
           <p class="tag">Track 2</p>
           <h3>Women's Track</h3>
-          <p>Glutes, hamstrings, strength and a full gas tank. 2 upper and 2 lower days (or 3 full-body days) built around hip thrusts, deadlifts, bench and presses, with jumps and conditioning.</p>
+          <p>Glutes, hamstrings, strength and a full gas tank. Built around hip thrusts, deadlifts, bench and presses, with jumps and conditioning every week.</p>
         </div>
       </div>
 
-      <!-- VIDEO: drop the file at media/uprising-training.mp4 -->
+      <!-- VIDEO: drop the file at media/uprising-training.mp4. Hidden until it exists. -->
       <div class="vsl" style="margin-top:40px;">
         <div class="frame">
-          <video controls playsinline preload="metadata" aria-label="A look at the main Workhorse:Uprising training split">
+          <video controls playsinline preload="metadata" aria-label="A look at the Workhorse:Uprising training">
             <source src="/media/uprising-training.mp4" type="video/mp4">
           </video>
         </div>
@@ -92,13 +155,91 @@
     </div>
   </section>
 
+  <!-- 5. EVERYTHING ELSE, AS BENEFITS -->
+  <section>
+    <div class="shell">
+      <p class="eyebrow">What comes with it</p>
+      <h2>Built for a wrestler's week</h2>
+      <div class="up-grid">
+        <div class="up-card">
+          <p class="tag">Your schedule</p>
+          <h3>Shows and work go in first</h3>
+          <p>Pick the weekdays you train and move a session when the week changes. Training fits around your life, not the other way round.</p>
+        </div>
+        <div class="up-card" id="road-warrior">
+          <p class="tag">Road Warrior Protocol</p>
+          <h3>The loop doesn't kill your progress</h3>
+          <p>A hotel-gym swap for every exercise in your program, so a weekend on the road is still a training weekend.</p>
+        </div>
+        <div class="up-card">
+          <p class="tag">Nutrition</p>
+          <h3>Know what to eat, even after a show</h3>
+          <p>A written guide plus a starter meal plan scaled to your targets, with a swap under every meal. Built around a job, training, travel and late nights.</p>
+        </div>
+        <div class="up-card">
+          <p class="tag">The app</p>
+          <h3>See yourself getting stronger</h3>
+          <p>Log every set in the Workhorse Strong app and see what you did last week. A quick daily check-in, food logs and steps sync show you when you're drifting.</p>
+        </div>
+        <div class="up-card">
+          <p class="tag">Community</p>
+          <h3>A locker room that trains</h3>
+          <p>A community and group chat inside the app, full of wrestlers running the same plan and holding each other to it.</p>
+        </div>
+        <div class="up-card">
+          <p class="tag">Price</p>
+          <h3>Fits on indie pay</h3>
+          <p>$50 a month, no contract. Start now instead of waiting until you can afford a coach.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. WHO YOU BECOME -->
+  <section id="become">
+    <div class="shell">
+      <p class="eyebrow">Who you become</p>
+      <h2>From hoping to get noticed to looking ready for the call</h2>
+      <div class="shift">
+        <div class="shift-row"><p class="from">Wrestling in a shirt, cropping yourself out of photos</p><span class="arrow" aria-hidden="true">&rarr;</span><p class="to">Shirt off, looking like you belong on TV</p></div>
+        <div class="shift-row"><p class="from">Blowing up halfway through the match</p><span class="arrow" aria-hidden="true">&rarr;</span><p class="to">Still sharp when the finish comes</p></div>
+        <div class="shift-row"><p class="from">A new random plan every few weeks</p><span class="arrow" aria-hidden="true">&rarr;</span><p class="to">Training with a plan and logging every set</p></div>
+        <div class="shift-row"><p class="from">Training stops when you're on the road</p><span class="arrow" aria-hidden="true">&rarr;</span><p class="to">Getting it done in any hotel gym</p></div>
+        <div class="shift-row"><p class="from">"I'll start when I can afford a coach"</p><span class="arrow" aria-hidden="true">&rarr;</span><p class="to">Started, and kept the promise to yourself</p></div>
+      </div>
+      <p class="identity">That's a Workhorse: the wrestler who does the work nobody sees, so when the music hits you look and perform like you already belong on the card.</p>
+    </div>
+  </section>
+
+  <!-- 7. HOW IT WORKS -->
   <section id="walkthrough">
     <div class="shell">
-      <p class="eyebrow">See inside</p>
-      <h2>What starting looks like</h2>
-      <p>Pick your track, set the days you can train, and open today's session. Your nutrition template is scaled to your starting targets, which are set from your numbers when you join.</p>
-      <!-- VIDEO: drop the file at media/uprising-walkthrough.mp4 -->
-      <div class="vsl" style="margin-top:28px;">
+      <p class="eyebrow">How it works</p>
+      <h2>From sign-up to your first session today</h2>
+      <ol class="tiles">
+        <li class="tile">
+          <p class="step">Step 1</p>
+          <h3>Join and pick your track</h3>
+          <p>Create your account, choose Main Event Build or the Women's Track, and pay securely with Stripe.</p>
+        </li>
+        <li class="tile">
+          <p class="step">Step 2</p>
+          <h3>Set your days</h3>
+          <p>Choose 3 or 4 days and which weekdays. Enter a few numbers and your nutrition template is scaled to you.</p>
+        </li>
+        <li class="tile">
+          <p class="step">Step 3</p>
+          <h3>Train and log</h3>
+          <p>Open today's session, log every set, do your daily check-in and show up in the group chat.</p>
+        </li>
+        <li class="tile">
+          <p class="step">Step 4</p>
+          <h3>New block every six weeks</h3>
+          <p>When a block ends, the next one is waiting. You keep progressing for as long as you're a member.</p>
+        </li>
+      </ol>
+      <!-- VIDEO: drop the file at media/uprising-walkthrough.mp4. Hidden until it exists. -->
+      <div class="vsl" style="margin-top:40px;">
         <div class="frame">
           <video controls playsinline preload="metadata" aria-label="Walkthrough of Workhorse:Uprising inside the app">
             <source src="/media/uprising-walkthrough.mp4" type="video/mp4">
@@ -108,42 +249,24 @@
     </div>
   </section>
 
-  <section>
-    <div class="shell">
-      <h2>What comes with it</h2>
-      <div class="up-grid">
-        <div class="up-card">
-          <p class="tag">Nutrition</p>
-          <h3>Nutrition templates</h3>
-          <p>A written guide plus a starter meal plan scaled to your targets, with a swap line under every meal. Built to work around a job, training, travel and shows.</p>
-        </div>
-        <div class="up-card" id="road-warrior">
-          <p class="tag">Extra help on the road</p>
-          <h3>Road Warrior Protocol</h3>
-          <p>A hotel-gym swap for every exercise in your programme. Your main split stays the plan; this keeps you working on it when you're away from your usual gym.</p>
-        </div>
-        <div class="up-card">
-          <p class="tag">Stay on track</p>
-          <h3>Accountability</h3>
-          <p>A quick daily check-in, training and food logs, and steps sync, so it's easy to see when you're drifting and get back to the plan.</p>
-        </div>
-        <div class="up-card">
-          <p class="tag">Community</p>
-          <h3>The members' community</h3>
-          <p>A community and group chat inside the app, with other wrestlers working the same plan alongside you.</p>
-        </div>
-      </div>
-      <!-- VIDEO: drop the file at media/uprising-road-warrior.mp4 -->
-      <div class="vsl" style="margin-top:40px;">
-        <div class="frame">
-          <video controls playsinline preload="metadata" aria-label="A Road Warrior hotel-gym exercise swap">
-            <source src="/media/uprising-road-warrior.mp4" type="video/mp4">
-          </video>
-        </div>
+  <!-- 8. WHO BUILT IT -->
+  <section id="story">
+    <div class="shell story-split">
+      <figure class="photo">
+        <img src="/images/story-anthony.jpg" alt="Anthony Henry in the corner of the ring during an interview" width="640" height="425" loading="lazy" style="object-position: 53% center;">
+      </figure>
+      <div class="words">
+        <p class="eyebrow">Who built it</p>
+        <h2>What I wish I'd had coming up</h2>
+        <p>When I was coming up, nobody handed you this. You learned through trial and error, and if you were lucky a veteran gave you something useful to take away.</p>
+        <p>I got signed by WWE at 37. That was my path. It doesn't have to be yours.</p>
+        <p>I've spent 25 years in this business, including WWE and now AEW. I hold a master's in exercise science and I've coached 40+ wrestlers. Uprising is the training and nutrition I'd have wanted on day one.</p>
+        <p class="mission">Anthony Henry</p>
       </div>
     </div>
   </section>
 
+  <!-- 9. PRICE -->
   <section id="price">
     <div class="shell">
       <h2>Join Workhorse:Uprising</h2>
@@ -151,38 +274,47 @@
         <div class="amt">$50 <small>/ month</small></div>
         <ul>
           <li>Your track: Main Event Build or Women's Track, 3 or 4 days a week</li>
-          <li>A new training split every six weeks</li>
+          <li>A new training block every six weeks</li>
+          <li>Bulletproof off-day work and optional zone 2</li>
           <li>Nutrition templates scaled to your targets</li>
           <li>Road Warrior hotel-gym swaps</li>
-          <li>Daily check-in, logs and the members' community</li>
-          <li>Billed monthly. Access for as long as you're a member. Cancel any time from the app.</li>
+          <li>Daily check-in, logs, steps sync and the members' community</li>
+          <li>Billed monthly. No contract. Cancel any time from the app.</li>
         </ul>
-        <a class="btn-solid" data-phase="open" href="https://workhorse-strong.vercel.app/start" style="width:100%;text-align:center;">Join Workhorse:Uprising</a>
-        <a class="btn-solid" data-phase="pre" href="/uprising#join" style="width:100%;text-align:center;">Opens Fri 27 Nov, 9am ET &middot; get first access</a>
+        <a class="btn-solid" href="https://workhorse-strong.vercel.app/start" style="width:100%;text-align:center;">Join Workhorse:Uprising</a>
         <p class="up-small">You'll create your account, enter a few numbers for your starting targets, then pay securely with Stripe.</p>
       </div>
     </div>
   </section>
 
+  <!-- 10. FAQ -->
   <section>
     <div class="shell">
       <h2>Questions</h2>
       <div class="faq">
         <div class="faq-item">
           <h3>Who is this for?</h3>
-          <p>Rising pro wrestlers who want to improve how they look and how they perform in the ring, and who'll follow a plan on their own. You'll still need to put the work in. Joining is the start.</p>
+          <p>Rising pro wrestlers who want to improve how they look and how they perform in the ring, and who'll follow a plan on their own. Joining is the start. You still have to put the work in.</p>
         </div>
         <div class="faq-item">
           <h3>Is this one-on-one coaching?</h3>
-          <p>No. Uprising is a self-run programme with a community around it. Custom macros, coaching calls, weekly check-ins with me and form reviews are part of my one-on-one coaching, which you can <a href="/apply">book a call about here</a>.</p>
+          <p>No. Uprising is a self-run program with a community around it. Custom macros, weekly check-ins, form reviews and calls with me are part of my one-on-one coaching, which you can <a href="/apply">apply for here</a>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>I'm a beginner in the gym. Can I do this?</h3>
+          <p>Yes, if you can get to a regular gym and you're willing to learn the lifts. Pick weights you can control, log them, and beat them over the block.</p>
         </div>
         <div class="faq-item">
           <h3>What do I need?</h3>
-          <p>A regular gym 3 or 4 days a week, your choice: about 45-60 minutes a session on 4 days, 60-75 minutes on 3 full-body days. Plus a phone for the app. On the road, the Road Warrior Protocol gives you a swap for every exercise when the hotel gym is missing something.</p>
+          <p>A regular gym 3 or 4 days a week: about 45-60 minutes a session on 4 days, 60-75 minutes on 3 full-body days. Plus a phone for the app. On the road, the Road Warrior Protocol gives you a swap for every exercise when the hotel gym is missing something.</p>
         </div>
         <div class="faq-item">
           <h3>I work a job and wrestle on weekends. Will it fit?</h3>
           <p>You choose which days you train, and you can move a session to another day when the week changes. Shows, work and travel go in first and training fits around them.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Will this get me booked or signed?</h3>
+          <p>No program can promise that. What Uprising does is build the look and the gas tank that make people take you seriously when they see you. The rest is on you in the ring.</p>
         </div>
         <div class="faq-item">
           <h3>How do I cancel?</h3>
@@ -192,13 +324,13 @@
     </div>
   </section>
 
+  <!-- 11. CLOSER -->
   <section class="closer">
     <div class="shell">
       <h2>Look the part. Back it up.</h2>
-      <p>Training splits built for pro wrestlers, a new one every six weeks. $50 a month.</p>
+      <p>Training built for pro wrestlers, a new block every six weeks. $50 a month.</p>
       <p style="margin-top:24px;">
-        <a class="btn" data-phase="open" href="https://workhorse-strong.vercel.app/start">Join Workhorse:Uprising</a>
-        <a class="btn" data-phase="pre" href="/uprising#join">Get first access</a>
+        <a class="btn" href="https://workhorse-strong.vercel.app/start">Join Workhorse:Uprising</a>
       </p>
     </div>
   </section>
@@ -217,14 +349,13 @@
 </footer>
 
 <script>
-  // Until a video file is uploaded, show a quiet placeholder instead of a broken player.
+  // Until a video file is uploaded, hide its player entirely.
   document.querySelectorAll('.vsl video').forEach(function (v) {
-    var src = v.querySelector('source');
-    src.addEventListener('error', function () {
-      var f = v.parentNode;
-      f.className = 'frame frame-empty';
-      f.innerHTML = '<strong>Video coming soon</strong>';
-    });
+    var box = v.closest('.vsl');
+    box.style.display = 'none';
+    v.addEventListener('loadedmetadata', function () { box.style.display = ''; });
+    v.querySelector('source').addEventListener('error', function () { box.remove(); });
+    v.load();
   });
 </script>
 </body>
