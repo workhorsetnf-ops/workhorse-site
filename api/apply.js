@@ -89,7 +89,7 @@ module.exports = async (req, res) => {
   const subject = `[${status}] Call application from ${name}`;
 
   const text = [
-    `Status:    ${status}${qualified ? ' (sent to Calendly)' : ' (shown Uprising)'}`,
+    `Status:    ${status}${qualified ? ' (sent to your booking page)' : ' (shown Uprising)'}`,
     `Name:      ${name}`,
     `Email:     ${email}`,
     phone ? `Phone:     ${phone}` : null,

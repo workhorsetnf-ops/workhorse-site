@@ -59,7 +59,7 @@
   .submit[disabled] { opacity: 0.6; cursor: wait; }
   .err { color: var(--orange-lit); font-size: 15px; margin-top: 12px; min-height: 1em; }
 
-  .calendly-inline-widget { min-width: 300px; height: 700px; margin-top: 8px; }
+  .booking-frame { display: block; width: 100%; height: 820px; border: 0; margin-top: 8px; background: #000; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -129,13 +129,14 @@
       <button class="back" id="details-back">&larr; Back</button>
     </section>
 
-    <!-- QUALIFIED: CALENDLY -->
+    <!-- QUALIFIED: BOOKING PAGE (Workhorse HQ) -->
     <section class="card wide" id="screen-qualified" hidden>
       <div class="center">
         <h2>You're a fit. Pick a time</h2>
         <p>Grab a slot that works below. Come ready to talk about your schedule, your goal and what's gotten in the way so far.</p>
       </div>
-      <div class="calendly-inline-widget" id="calendly"></div>
+      <iframe class="booking-frame" id="booking" title="Book your call"></iframe>
+      <p class="center" style="font-size:15px;">Trouble with the calendar? <a id="booking-link" href="#" target="_blank" rel="noopener">Open it in its own page</a></p>
     </section>
 
     <!-- NOT QUALIFIED -->
@@ -170,9 +171,9 @@
    EDIT HERE
    - Questions and answers: change the text freely.
    - "dq: true" on an answer = picking it means NOT qualified.
-   - CALENDLY_URL: your booking link.
+   - BOOKING_URL: your booking link in Workhorse HQ.
    ========================================================== */
-var CALENDLY_URL = 'https://calendly.com/anthony-workhorse-training/30min';
+var BOOKING_URL = 'https://workhorse-hq.vercel.app/book/consultation-call';
 
 var QUESTIONS = [
   {
@@ -326,28 +327,16 @@ var QUESTIONS = [
         body: JSON.stringify(payload), keepalive: true
       }).catch(function () {});
     } catch (err) { /* never block the visitor on it */ }
-    if (qualified) openCalendly(payload); else show('not');
+    if (qualified) openBooking(payload); else show('not');
   }
 
-  function openCalendly(p) {
+  // Your HQ booking page, with their details already filled in
+  function openBooking(p) {
+    var url = BOOKING_URL + '#name=' + encodeURIComponent(p.name) + '&email=' + encodeURIComponent(p.email)
+      + '&phone=' + encodeURIComponent(p.phone);
+    $('booking').src = url;
+    $('booking-link').href = url;
     show('qualified');
-    var summary = p.answers.map(function (a) { return a.question + ' ' + a.answer; }).join('\n');
-    if (p.instagram) summary += '\nInstagram: ' + p.instagram;
-    var url = CALENDLY_URL + '?hide_gdpr_banner=1&background_color=161616&text_color=ffffff&primary_color=ff5500';
-    function init() {
-      window.Calendly.initInlineWidget({
-        url: url,
-        parentElement: $('calendly'),
-        prefill: { name: p.name, email: p.email, customAnswers: { a1: summary } }
-      });
-    }
-    if (window.Calendly) return init();
-    var s = document.createElement('script');
-    s.src = 'https://assets.calendly.com/assets/external/widget.js';
-    s.async = true;
-    s.onload = init;
-    s.onerror = function () { window.location.href = CALENDLY_URL; };
-    document.body.appendChild(s);
   }
 })();
 </script>
