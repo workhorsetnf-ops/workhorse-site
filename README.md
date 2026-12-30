@@ -42,9 +42,8 @@ rejects files over 100 MB); a 1080p H.264 MP4 at ~1.2 Mbps does that for a
 
 ## Booking link
 
-Every "Book a call" button points to
-`https://calendly.com/anthony-workhorse-training/30min`. If that ever changes,
-search all files for `calendly.com` and replace it.
+Every "Book a call" button goes to `/apply`. People who qualify see the Workhorse HQ
+booking page (`BOOKING_URL` near the bottom of `apply.html`).
 
 ## Deploying
 

@@ -59,7 +59,7 @@
   .submit[disabled] { opacity: 0.6; cursor: wait; }
   .err { color: var(--orange-lit); font-size: 15px; margin-top: 12px; min-height: 1em; }
 
-  .calendly-inline-widget { min-width: 300px; height: 700px; margin-top: 8px; }
+  .booking-frame { display: block; width: 100%; height: 820px; border: 0; margin-top: 8px; background: #000; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -102,8 +102,8 @@
     <!-- CONTACT DETAILS -->
     <section class="card" id="screen-details" hidden>
       <div class="step-count" id="details-count"></div>
-      <div class="progress"><span style="width:100%"></span></div>
-      <h2>Last step. Where do I reach you?</h2>
+      <div class="progress"><span id="details-bar"></span></div>
+      <h2>First, where do I reach you?</h2>
       <form id="details-form" novalidate>
         <div class="field">
           <label for="f-name">Full name</label>
@@ -123,19 +123,20 @@
         </div>
         <!-- Honeypot: bots fill it, people never see it -->
         <input class="hidden-field" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn-solid submit" id="details-submit" type="submit">Submit &rarr;</button>
+        <button class="btn-solid submit" id="details-submit" type="submit">Next &rarr;</button>
         <p class="err" id="details-err" role="alert"></p>
       </form>
       <button class="back" id="details-back">&larr; Back</button>
     </section>
 
-    <!-- QUALIFIED: CALENDLY -->
+    <!-- QUALIFIED: BOOKING PAGE (Workhorse HQ) -->
     <section class="card wide" id="screen-qualified" hidden>
       <div class="center">
         <h2>You're a fit. Pick a time</h2>
         <p>Grab a slot that works below. Come ready to talk about your schedule, your goal and what's gotten in the way so far.</p>
       </div>
-      <div class="calendly-inline-widget" id="calendly"></div>
+      <iframe class="booking-frame" id="booking" title="Book your call"></iframe>
+      <p class="center" style="font-size:15px;">Trouble with the calendar? <a id="booking-link" href="#" target="_blank" rel="noopener">Open it in its own page</a></p>
     </section>
 
     <!-- NOT QUALIFIED -->
@@ -170,9 +171,9 @@
    EDIT HERE
    - Questions and answers: change the text freely.
    - "dq: true" on an answer = picking it means NOT qualified.
-   - CALENDLY_URL: your booking link.
+   - BOOKING_URL: your booking link in Workhorse HQ.
    ========================================================== */
-var CALENDLY_URL = 'https://calendly.com/anthony-workhorse-training/30min';
+var BOOKING_URL = 'https://workhorse-hq.vercel.app/book/consultation-call';
 
 var QUESTIONS = [
   {
@@ -228,9 +229,10 @@ var QUESTIONS = [
 
 (function () {
   var answers = {};       // id -> label
-  var dq = {};            // id -> true if that answer disqualifies
   var step = 0;
-  var total = QUESTIONS.length + 1; // + contact details
+  var contact = null;     // name, email, phone, instagram
+  var sent = false;       // one application per visit
+  var total = QUESTIONS.length + 1; // contact details come first
 
   var $ = function (id) { return document.getElementById(id); };
   var screens = ['start', 'question', 'details', 'qualified', 'not'];
@@ -241,8 +243,8 @@ var QUESTIONS = [
 
   function renderQuestion() {
     var q = QUESTIONS[step];
-    $('step-count').textContent = 'Question ' + (step + 1) + ' of ' + total;
-    $('progress-bar').style.width = ((step + 1) / total * 100) + '%';
+    $('step-count').textContent = 'Question ' + (step + 2) + ' of ' + total;
+    $('progress-bar').style.width = ((step + 2) / total * 100) + '%';
     $('q-title').textContent = q.title;
     $('q-hint').hidden = !q.hint;
     $('q-hint').textContent = q.hint || '';
@@ -256,10 +258,9 @@ var QUESTIONS = [
       b.lastChild.textContent = o.label;
       b.addEventListener('click', function () {
         answers[q.id] = o.label;
-        dq[q.id] = !!o.dq;
         b.classList.add('picked');
         // A disqualifying answer ends the quiz right here.
-        setTimeout(o.dq ? function () { show('not'); } : next, 180);
+        setTimeout(o.dq ? function () { finish(false); } : next, 180);
       });
       box.appendChild(b);
     });
@@ -268,17 +269,20 @@ var QUESTIONS = [
 
   function next() {
     if (step < QUESTIONS.length - 1) { step++; renderQuestion(); }
-    else {
-      $('details-count').textContent = 'Question ' + total + ' of ' + total;
-      show('details');
-    }
+    else finish(true);
   }
 
-  $('start-btn').addEventListener('click', function () { step = 0; renderQuestion(); });
+  function showDetails() {
+    $('details-count').textContent = 'Question 1 of ' + total;
+    $('details-bar').style.width = (1 / total * 100) + '%';
+    show('details');
+  }
+
+  $('start-btn').addEventListener('click', showDetails);
   $('q-back').addEventListener('click', function () {
-    if (step === 0) show('start'); else { step--; renderQuestion(); }
+    if (step === 0) showDetails(); else { step--; renderQuestion(); }
   });
-  $('details-back').addEventListener('click', function () { step = QUESTIONS.length - 1; renderQuestion(); });
+  $('details-back').addEventListener('click', function () { show('start'); });
 
   // Keyboard: A/B/C/D picks an answer
   document.addEventListener('keydown', function (e) {
@@ -297,54 +301,42 @@ var QUESTIONS = [
       return;
     }
     $('details-err').textContent = '';
-    var qualified = !Object.keys(dq).some(function (k) { return dq[k]; });
-
-    var payload = {
+    contact = {
       name: name, email: email,
       phone: f.phone.value.trim(), instagram: f.instagram.value.trim(),
-      _gotcha: f._gotcha.value,
-      qualified: qualified,
-      answers: QUESTIONS.map(function (q) { return { question: q.title, answer: answers[q.id] || '' }; })
+      _gotcha: f._gotcha.value
     };
+    step = 0;
+    renderQuestion();
+  });
 
-    var btn = $('details-submit');
-    btn.disabled = true; btn.textContent = 'One sec...';
-
-    // Send the application to Anthony's inbox. Never block the visitor on it.
-    var done = false;
-    function finish() {
-      if (done) return; done = true;
-      btn.disabled = false; btn.innerHTML = 'Submit &rarr;';
-      if (qualified) openCalendly(payload); else show('not');
-    }
+  // Quiz over: show the right screen straight away and send the application in the background.
+  function finish(qualified) {
+    if (sent) return;     // a double tap can't send it twice
+    sent = true;
+    var payload = {
+      name: contact.name, email: contact.email, phone: contact.phone, instagram: contact.instagram,
+      _gotcha: contact._gotcha,
+      qualified: qualified,
+      answers: QUESTIONS.filter(function (q) { return answers[q.id]; })
+        .map(function (q) { return { question: q.title, answer: answers[q.id] }; })
+    };
     try {
       fetch('/api/apply', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload), keepalive: true
-      }).then(finish, finish);
-    } catch (err) { finish(); }
-    setTimeout(finish, 4000);
-  });
+      }).catch(function () {});
+    } catch (err) { /* never block the visitor on it */ }
+    if (qualified) openBooking(payload); else show('not');
+  }
 
-  function openCalendly(p) {
+  // Your HQ booking page, with their details already filled in
+  function openBooking(p) {
+    var url = BOOKING_URL + '#name=' + encodeURIComponent(p.name) + '&email=' + encodeURIComponent(p.email)
+      + '&phone=' + encodeURIComponent(p.phone);
+    $('booking').src = url;
+    $('booking-link').href = url;
     show('qualified');
-    var summary = p.answers.map(function (a) { return a.question + ' ' + a.answer; }).join('\n');
-    if (p.instagram) summary += '\nInstagram: ' + p.instagram;
-    var url = CALENDLY_URL + '?hide_gdpr_banner=1&background_color=161616&text_color=ffffff&primary_color=ff5500';
-    function init() {
-      window.Calendly.initInlineWidget({
-        url: url,
-        parentElement: $('calendly'),
-        prefill: { name: p.name, email: p.email, customAnswers: { a1: summary } }
-      });
-    }
-    if (window.Calendly) return init();
-    var s = document.createElement('script');
-    s.src = 'https://assets.calendly.com/assets/external/widget.js';
-    s.async = true;
-    s.onload = init;
-    s.onerror = function () { window.location.href = CALENDLY_URL; };
-    document.body.appendChild(s);
   }
 })();
 </script>
