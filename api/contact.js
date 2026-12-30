@@ -23,6 +23,9 @@ const TO_ADDRESS = 'anthony@workhorse-training.com';
 // records Resend asks for.
 const FROM_ADDRESS = 'Workhorse Site <site@workhorse-training.com>';
 
+// Workhorse HQ: everyone who writes in is added to Contacts there (tag: contact-form).
+const HQ_URL = 'https://workhorse-hq.vercel.app/api/contact-lead';
+
 const MAX_MESSAGE = 5000;
 
 function escapeHtml(s) {
@@ -83,6 +86,7 @@ function buildEmail(v) {
     '',
     '---',
     'Sent from the contact form on workhorse-training.com',
+    v.inHq ? 'Added to Contacts in Workhorse HQ.' : 'NOT added to Workhorse HQ. Add them by hand.',
   ].filter(Boolean).join('\n');
 
   const html = `
@@ -96,11 +100,30 @@ function buildEmail(v) {
       <hr style="border:0;border-top:1px solid #ddd;margin:16px 0">
       <p style="color:#777;font-size:13px;margin:0">
         Sent from the contact form on workhorse-training.com.
-        Hit reply to answer ${escapeHtml(v.name)} directly.
+        Hit reply to answer ${escapeHtml(v.name)} directly.<br>
+        ${v.inHq ? 'Added to Contacts in Workhorse HQ.' : 'NOT added to Workhorse HQ. Add them by hand.'}
       </p>
     </div>`.trim();
 
   return { subject, text, html };
+}
+
+// true if Workhorse HQ saved them. Never blocks the message itself.
+async function sendToHq(v) {
+  try {
+    const r = await fetch(HQ_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: v.name, email: v.email }),
+      signal: AbortSignal.timeout(5000),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.ok) return true;
+    console.error('HQ rejected the contact:', r.status, j.error);
+  } catch (err) {
+    console.error('Could not reach HQ:', err);
+  }
+  return false;
 }
 
 module.exports = async (req, res) => {
@@ -121,6 +144,8 @@ module.exports = async (req, res) => {
     res.writeHead(303, { Location: '/contact?error=' + encodeURIComponent(v.error) });
     return res.end();
   }
+
+  v.inHq = await sendToHq(v);
 
   if (!process.env.RESEND_API_KEY) {
     console.error('RESEND_API_KEY is not set on this deployment.');
